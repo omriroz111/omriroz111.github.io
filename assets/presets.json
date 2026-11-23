@@ -1,8 +1,8 @@
 [
   {
     "id": "vhs88", "name": "VHS 88", "scale": 0.6,
-    "tint": [1.08, 1.0, 0.86], "sat": 0.85, "lift": 0.1, "contrast": 0.88, "bright": 0.04, "sharp": 1.0,
-    "lumaBlur": 1.6, "chromaBlur": 10.0, "chromaShift": 3.5, "noise": 0.4, "jitter": 0.5, "wear": 0.4
+    "tint": [1.1, 1.0, 0.83], "sat": 0.95, "lift": 0.1, "contrast": 0.88, "bright": 0.04, "sharp": 1.0,
+    "lumaBlur": 2.0, "chromaBlur": 14.0, "chromaShift": 5.0, "noise": 0.55, "jitter": 0.5, "wear": 0.4
   },
   {
     "id": "handycam", "name": "HANDYCAM", "scale": 0.5,

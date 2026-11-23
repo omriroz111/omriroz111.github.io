@@ -75,7 +75,7 @@ void main() {
   j += (vnoise(y * 5.0 + uTime * 0.9) - 0.5) * 2.5 * px * uJitter * S;
   float flag = smoothstep(0.07, 0.0, y);                                  // skew at the top of the frame
   j += flag * flag * (vnoise(uTime * 1.7) + 0.3) * 10.0 * px * uJitter * S;
-  float hs = smoothstep(0.958, 0.962, y);                                 // head-switching tear: the last lines slide sideways
+  float hs = smoothstep(0.972, 0.976, y);                                 // head-switching tear: the last lines slide sideways
   j += hs * (hash(vec2(floor(line / 2.0), frame)) - 0.35) * 70.0 * px;
 
   // tracking band: held by the user, or now and then on worn tape
@@ -137,7 +137,7 @@ void main() {
   iq *= 1.0 - 0.7 * glitch;
 
   vec3 col = toRgb(vec3(Y, iq));
-  col += max(yW - 0.6, 0.0) * 1.1 * vec3(1.0, 0.97, 0.92);               // highlights glow and smear
+  col += max(yW - 0.6, 0.0) * 1.1 * mix(vec3(1.0, 0.97, 0.92), vec3(1.0, 0.88, 0.72), uGrade); // highlights glow creamy and smear
 
   // ---- grade: washed contrast, warm brown shadows, cream highlights that never clip ----
   col = (col - 0.5) * uContrast + 0.5 + uBright;
@@ -166,21 +166,22 @@ void main() {
   col += (vec3(hash(g + 3.1 + frame), hash(g + 5.7 + frame), hash(g + 8.3 + frame)) - 0.5) * 0.03 * uNoise * S;
   col *= 1.0 - 0.06 * mod(floor(y * uRes.y), 2.0);                         // faint scanlines
 
-  // dropouts: short bright horizontal dashes, a handful on screen at any moment
+  // dropouts: a few short pale dashes, mostly down near the bottom where tapes wear (RareVision)
   float df = floor(uTime * 20.0);
-  float rate = 0.025 * (0.6 + uWear * S);
+  float lower = smoothstep(0.55, 0.95, y);
+  float rate = 0.004 * (0.5 + uWear * S) * (0.35 + 3.0 * lower);
   if (hash(vec2(line, df * 1.7)) > 1.0 - rate) {
     float x0 = hash(vec2(line, df + 3.3));
-    float len = 0.025 + 0.09 * hash(vec2(line, df + 8.1));
+    float len = 0.008 + 0.035 * hash(vec2(line, df + 8.1));
     float d = (uv.x - x0) / len;
-    if (d > 0.0 && d < 1.0) col = mix(col, vec3(1.0, 0.97, 0.95), 0.9 * (1.0 - 0.6 * d));
+    if (d > 0.0 && d < 1.0) col = mix(col, vec3(0.93, 0.92, 0.9), 0.75 * (1.0 - 0.6 * d));
   }
 
-  // the bottom tear: noisy, with a thin bright seam and white streaks
-  col += (hash(g * 1.1 + frame) - 0.5) * 0.25 * hs;
-  float seam = smoothstep(0.004, 0.0, abs(y - 0.96)) * step(0.4, hash(vec2(floor(uv.x * 40.0), frame)));
-  float streak = step(0.93, hash(vec2(floor(uv.x * 30.0), line + frame))) * hs;
-  col = mix(col, vec3(0.92), max(seam * 0.8, streak * 0.7));
+  // the bottom tear: a thin noisy strip with the odd pale streak
+  col += (hash(g * 1.1 + frame) - 0.5) * 0.18 * hs;
+  float seam = smoothstep(0.003, 0.0, abs(y - 0.974)) * step(0.55, hash(vec2(floor(uv.x * 40.0), frame)));
+  float streak = step(0.95, hash(vec2(floor(uv.x * 30.0), line + frame))) * hs;
+  col = mix(col, vec3(0.88), max(seam * 0.6, streak * 0.55));
 
   float snow = step(0.55, hash(g + frame * 3.3)) * step(0.4, hash(vec2(line, frame)));
   col = mix(col, vec3(snow), glitch * 0.6);
