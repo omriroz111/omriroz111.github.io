@@ -1,0 +1,27 @@
+[
+  {
+    "id": "vhs88", "name": "VHS 88", "scale": 0.6,
+    "tint": [1.08, 1.0, 0.86], "sat": 0.85, "lift": 0.1, "contrast": 0.88, "bright": 0.04, "sharp": 1.0,
+    "lumaBlur": 1.6, "chromaBlur": 10.0, "chromaShift": 3.5, "noise": 0.4, "jitter": 0.5, "wear": 0.4
+  },
+  {
+    "id": "handycam", "name": "HANDYCAM", "scale": 0.5,
+    "tint": [1.0, 1.0, 0.92], "sat": 0.55, "lift": 0.035, "contrast": 1.35, "bright": -0.12, "sharp": 0.6,
+    "lumaBlur": 2.5, "chromaBlur": 16.0, "chromaShift": 5.0, "noise": 1.8, "jitter": 0.7, "wear": 0.25
+  },
+  {
+    "id": "worn", "name": "WORN", "scale": 0.5,
+    "tint": [1.0, 0.98, 0.94], "sat": 0.72, "lift": 0.11, "contrast": 0.84, "bright": 0.02, "sharp": 0.45,
+    "lumaBlur": 3.4, "chromaBlur": 15.0, "chromaShift": 6.0, "noise": 1.5, "jitter": 1.7, "wear": 1.0
+  },
+  {
+    "id": "warm80s", "name": "WARM 80S", "scale": 0.6,
+    "tint": [1.12, 0.98, 0.8], "sat": 1.05, "lift": 0.05, "contrast": 1.04, "bright": -0.03, "sharp": 0.55,
+    "lumaBlur": 2.6, "chromaBlur": 11.0, "chromaShift": 4.5, "noise": 0.8, "jitter": 0.9, "wear": 0.35
+  },
+  {
+    "id": "natural", "name": "NATURAL", "scale": 0.6, "grade": 0,
+    "tint": [1.0, 1.0, 1.0], "sat": 1.0, "lift": 0.0, "contrast": 1.0, "bright": 0.0, "sharp": 1.0,
+    "lumaBlur": 1.6, "chromaBlur": 10.0, "chromaShift": 3.5, "noise": 0.4, "jitter": 0.5, "wear": 0.4
+  }
+]
