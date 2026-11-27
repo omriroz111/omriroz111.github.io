@@ -3,739 +3,316 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapehead VHS Camera</title>
-<meta name="description" content="Tapehead turns your phone camera into a 1980s camcorder: live VHS picture, real tape sound, VCR date stamp and old-school zoom.">
-<meta name="theme-color" content="#0b0718">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<title>FREP</title>
+<meta name="description" content="FREP makes small, playful apps and games for your phone. Home of Tapehead VHS Camera.">
+<meta name="theme-color" content="#2a1450">
+<link rel="icon" href="/assets/frep-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0718;
-    --bg2: #140b2b;
-    --ink: #f4ecff;
-    --mute: #b7a8d6;
-    --yellow: #ffd23f;
-    --orange: #ff7b3a;
-    --red: #ff3d5a;
-    --pink: #ff2e88;
-    --purple: #8a3cff;
-    --cyan: #33e1ff;
-    --card: rgba(255, 255, 255, 0.045);
-    --line: rgba(255, 255, 255, 0.1);
-    --stripes: linear-gradient(180deg, var(--yellow) 0 20%, var(--orange) 20% 40%, var(--red) 40% 60%, var(--pink) 60% 80%, var(--purple) 80% 100%);
+    --night: #24113f;
+    --plum: #4a1f6e;
+    --magenta: #c33b7c;
+    --coral: #f06a5a;
+    --orange: #ffa24a;
+    --sun: #ffd56b;
+    --grass: #5cc443;
+    --grass-dark: #2f8a3a;
+    --milk: #f6f4ff;
+    --sky-blue: #4da3f0;
+    --ink: #22133a;
+    --line: #1a0c2e;
+    --pink: #ffb3d1;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--milk);
+    background: var(--night);
     overflow-x: hidden;
   }
   a { color: inherit; }
-  /* the whole page sits behind a faint CRT */
-  body::after {
-    content: "";
-    position: fixed; inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.16) 2px 3px);
-    mix-blend-mode: multiply;
-    z-index: 100;
+  .px { font-family: "Silkscreen", monospace; letter-spacing: 0.02em; }
+  .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+
+  /* ---------- sky ---------- */
+  .sky {
+    position: relative;
+    background:
+      linear-gradient(180deg,
+        #1d0d38 0%, #2f1457 18%, #5a1f78 34%, #a2307f 50%,
+        #e2526f 62%, #f9824f 74%, #ffb04a 84%, #ffd56b 92%);
+    overflow: hidden;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .stars, .stars::after {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 8% 12%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 22% 28%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(3px 3px at 37% 9%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 54% 20%, #d9c8ff 50%, transparent 51%),
+      radial-gradient(2px 2px at 68% 6%, #fff 50%, transparent 51%),
+      radial-gradient(3px 3px at 81% 24%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(2px 2px at 93% 11%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 14% 40%, #d9c8ff 50%, transparent 51%),
+      radial-gradient(2px 2px at 88% 38%, #fff 50%, transparent 51%);
+    animation: twinkle 3.6s steps(2) infinite;
+  }
+  .stars::after { content: ""; transform: translate(4%, 6%); animation-delay: 1.8s; }
+  @keyframes twinkle { 50% { opacity: 0.35; } }
+
+  .cloud {
+    position: absolute; width: 132px; height: 28px; background: var(--pink);
+    box-shadow: 0 6px 0 #e98fb6;
+    image-rendering: pixelated;
+    animation: drift 46s linear infinite;
+  }
+  .cloud::before { content: ""; position: absolute; left: 24px; top: -18px; width: 64px; height: 20px; background: var(--pink); }
+  .cloud.c1 { top: 58%; left: -160px; }
+  .cloud.c2 { top: 66%; left: -160px; transform: scale(0.75); animation-duration: 62s; animation-delay: -30s; }
+  @keyframes drift { to { left: calc(100% + 160px); } }
 
   /* ---------- nav ---------- */
-  nav { position: relative; z-index: 5; }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .logo-mark { width: 38px; height: 38px; }
-  .logo-word { font: 400 20px/1 "Rubik Mono One", sans-serif; letter-spacing: 0.02em; }
-  .nav-links { display: flex; gap: 28px; align-items: center; font-weight: 500; color: var(--mute); }
-  .nav-links a { text-decoration: none; transition: color .2s; }
-  .nav-links a:hover { color: var(--ink); }
+  nav.top { position: relative; z-index: 3; padding: 18px 0; }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 44px; height: 44px; image-rendering: pixelated; }
+  .brand span { font-size: 22px; font-weight: 700; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-links a {
+    text-decoration: none; padding: 9px 14px; font-size: 13px;
+    background: rgba(26, 12, 46, 0.45); border: 2px solid rgba(255, 255, 255, 0.25);
+  }
+  .nav-links a:hover { background: rgba(26, 12, 46, 0.75); border-color: var(--sun); }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; padding: 40px 0 120px; overflow: hidden; }
-  .hero::before { /* sunset glow */
-    content: ""; position: absolute; left: 50%; top: -10%; width: 1400px; height: 900px; transform: translateX(-50%);
+  .hero { position: relative; z-index: 2; padding: 24px 0 0; text-align: center; }
+  .logo-big {
+    width: min(360px, 78vw); height: auto; display: block; margin: 8px auto 0;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 10px 0 rgba(26, 12, 46, 0.45));
+    animation: bob 4s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  .hero h1 {
+    margin: 26px 0 10px; font-size: clamp(30px, 6vw, 54px); line-height: 1.05;
+    text-shadow: 4px 4px 0 var(--line);
+  }
+  .hero p { margin: 0 auto; max-width: 560px; font-size: clamp(17px, 2.2vw, 20px); font-weight: 700; text-shadow: 0 2px 0 rgba(26, 12, 46, 0.5); }
+  .pixel-btn {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+    padding: 14px 22px; font-size: 15px; text-decoration: none; color: var(--ink);
+    background: var(--sun); border: 3px solid var(--line);
+    box-shadow: 0 6px 0 var(--line);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .pixel-btn:hover { transform: translateY(3px); box-shadow: 0 3px 0 var(--line); }
+  .pixel-btn:focus-visible, .app-card:focus-visible, .nav-links a:focus-visible { outline: 3px solid var(--milk); outline-offset: 3px; }
+
+  /* the hill at the bottom of the sky, with a fence */
+  .hill { position: relative; z-index: 1; height: 120px; margin-top: 40px; }
+  .hill::before {
+    content: ""; position: absolute; left: -5%; right: -5%; bottom: 0; height: 100%;
+    background: var(--grass-dark);
+    clip-path: polygon(0 60%, 12% 40%, 26% 52%, 40% 30%, 56% 46%, 70% 26%, 84% 44%, 100% 34%, 100% 100%, 0 100%);
+  }
+  .fence {
+    position: absolute; left: 0; right: 0; bottom: 18px; height: 40px;
     background:
-      radial-gradient(closest-side at 70% 45%, rgba(255,46,136,0.35), transparent 70%),
-      radial-gradient(closest-side at 25% 60%, rgba(138,60,255,0.35), transparent 70%),
-      radial-gradient(closest-side at 60% 85%, rgba(255,123,58,0.25), transparent 70%);
-    filter: blur(10px);
-    pointer-events: none;
+      repeating-linear-gradient(90deg, #b27a43 0 10px, transparent 10px 70px),
+      linear-gradient(transparent 8px, #d9a263 8px 15px, transparent 15px 24px, #d9a263 24px 31px, transparent 31px);
   }
-  .grid-floor { /* retro perspective floor */
-    position: absolute; left: -20%; right: -20%; bottom: -40px; height: 340px;
+  .grass-edge { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: var(--grass); }
+
+  /* ---------- apps & games ---------- */
+  .field {
     background:
-      linear-gradient(transparent 0 0),
-      repeating-linear-gradient(90deg, rgba(255,46,136,0.55) 0 2px, transparent 2px 80px),
-      repeating-linear-gradient(0deg, rgba(255,46,136,0.55) 0 2px, transparent 2px 60px);
-    transform: perspective(380px) rotateX(62deg);
-    transform-origin: 50% 0%;
-    mask-image: linear-gradient(180deg, transparent, #000 35%, #000);
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, #000);
-    animation: floor 2.4s linear infinite;
-    opacity: 0.55;
-    pointer-events: none;
+      radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.06) 0 2px, transparent 3px) 0 0 / 34px 34px,
+      linear-gradient(180deg, var(--grass) 0%, #4fb53b 30%, #3f9e35 100%);
+    padding: 48px 0 72px;
+    color: var(--ink);
   }
-  @keyframes floor { to { background-position: 0 0, 0 0, 0 60px; } }
-  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.08fr; gap: 56px; align-items: center; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    font: 400 22px/1 "VT323", monospace; letter-spacing: 0.08em; color: var(--yellow);
-    padding: 8px 14px; border: 1px solid rgba(255,210,63,0.35); border-radius: 999px; background: rgba(255,210,63,0.06);
+  .section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .section-head h2 {
+    margin: 0; font-size: clamp(24px, 4vw, 36px); color: var(--milk);
+    text-shadow: 3px 3px 0 var(--line);
   }
-  .eyebrow .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); animation: blink 1.2s steps(2, start) infinite; }
-  @keyframes blink { to { visibility: hidden; } }
-  h1 {
-    margin: 22px 0 20px;
-    font: 400 clamp(40px, 6.2vw, 78px)/1.02 "Rubik Mono One", sans-serif;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
+  .section-head .count {
+    font-family: "Silkscreen", monospace; font-size: 13px;
+    padding: 6px 10px; background: var(--milk); border: 3px solid var(--line);
   }
-  .chroma { text-shadow: -3px 0 rgba(51,225,255,0.85), 3px 0 rgba(255,46,136,0.85); }
-  .sunset-text {
-    background: linear-gradient(180deg, var(--yellow) 10%, var(--orange) 45%, var(--pink) 80%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 22px rgba(255,46,136,0.35));
-  }
-  .lede { font-size: 20px; color: var(--mute); max-width: 520px; margin: 0 0 32px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 12px;
-    padding: 16px 26px; border-radius: 14px; border: 0; cursor: pointer;
-    font: 700 17px/1 "Space Grotesk", sans-serif; text-decoration: none; color: #1a0b2e;
-    background: linear-gradient(90deg, var(--yellow), var(--orange) 45%, var(--pink));
-    box-shadow: 0 10px 40px -10px rgba(255,46,136,0.7);
-    transition: transform .2s, box-shadow .2s;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 50px -10px rgba(255,46,136,0.85); }
-  .btn small { display: block; font: 500 12px/1 "Space Grotesk"; opacity: 0.75; margin-bottom: 4px; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
-  .btn.ghost:hover { border-color: rgba(255,255,255,0.35); }
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 22px; }
 
-  /* camcorder viewfinder */
-  .cam {
-    position: relative;
-    padding: 18px;
-    border-radius: 28px;
-    background: linear-gradient(160deg, #2a2438, #121019 60%);
-    box-shadow:
-      0 40px 120px -30px rgba(255,46,136,0.55),
-      0 0 0 1px rgba(255,255,255,0.08) inset,
-      0 2px 0 rgba(255,255,255,0.08) inset;
-    transform: rotate(1.2deg);
+  .app-card {
+    display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+    background: var(--milk); border: 4px solid var(--line);
+    box-shadow: 0 8px 0 var(--line);
+    transition: transform 0.15s, box-shadow 0.15s;
   }
-  .cam-top { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 12px; font: 400 18px/1 "VT323", monospace; color: #8f86a6; letter-spacing: 0.1em; }
-  .cam-top .rec { display: flex; align-items: center; gap: 8px; color: #ff6b6b; }
-  .cam-top .rec i { width: 9px; height: 9px; border-radius: 50%; background: #ff3030; box-shadow: 0 0 10px #ff3030; animation: blink 1s steps(2, start) infinite; }
-  .screen {
-    position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #000;
-    box-shadow: 0 0 0 3px #07060b, 0 0 40px rgba(0,0,0,0.6) inset;
+  .app-card:hover { transform: translateY(-4px); box-shadow: 0 12px 0 var(--line); }
+  .app-shot {
+    position: relative; height: 170px; overflow: hidden;
+    background: linear-gradient(180deg, #0b0718 0%, #2a1250 55%, #ff5ea8 100%);
+    border-bottom: 4px solid var(--line);
   }
-  .screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .screen::after { /* glass curvature */
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(0,0,0,0.45)),
-                linear-gradient(160deg, rgba(255,255,255,0.08), transparent 35%);
+  .app-shot::before { /* scanlines */
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 4px);
   }
-  .screen.drag { outline: 3px dashed var(--yellow); outline-offset: -10px; }
-  .controls { margin-top: 16px; display: grid; gap: 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    font: 400 19px/1 "VT323", monospace; letter-spacing: 0.08em;
-    padding: 8px 12px; border-radius: 9px; cursor: pointer;
-    color: #d9d2ea; background: #1b1726; border: 1px solid #2f2940;
-    transition: background .15s, color .15s, border-color .15s;
+  .app-shot .osd { position: absolute; top: 14px; left: 16px; font-family: "Silkscreen", monospace; color: #fff; font-size: 14px; }
+  .app-shot .osd b { color: #ff4d4d; }
+  .app-shot .date { position: absolute; right: 16px; bottom: 14px; font-family: "Silkscreen", monospace; color: #fff; font-size: 14px; }
+  .app-shot img {
+    position: absolute; left: 50%; top: 50%; width: 86px; height: 86px;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.45));
   }
-  .chip:hover { border-color: #4a4160; }
-  .chip.on { color: #1a0b2e; background: var(--yellow); border-color: var(--yellow); }
-  .chip.fx.on { background: var(--cyan); border-color: var(--cyan); }
-  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .slider { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 10px; font: 400 17px/1 "VT323", monospace; color: #8f86a6; letter-spacing: 0.08em; }
-  input[type=range] { flex: 1; accent-color: var(--pink); }
-  .upload { font: 400 19px/1 "VT323", monospace; letter-spacing: 0.08em; color: var(--yellow); background: none; border: 1px dashed rgba(255,210,63,0.5); border-radius: 9px; padding: 8px 12px; cursor: pointer; }
-  .upload:hover { background: rgba(255,210,63,0.08); }
-  .hint { font-size: 13px; color: #7d7494; margin: 2px 0 0; }
+  .app-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-family: "Silkscreen", monospace; font-size: 11px; padding: 4px 8px; border: 2px solid var(--line); }
+  .tag.app { background: var(--sky-blue); color: #fff; }
+  .tag.android { background: #b8f08a; }
+  .tag.soon { background: var(--sun); }
+  .app-body h3 { margin: 2px 0 0; font-size: 22px; font-weight: 800; }
+  .app-body p { margin: 0; font-size: 16px; line-height: 1.5; color: #3b2b55; }
+  .app-body .go { margin-top: auto; padding-top: 6px; font-family: "Silkscreen", monospace; font-size: 14px; color: var(--magenta); }
 
-  /* ---------- tape stripe divider ---------- */
-  .stripe { height: 34px; background: var(--stripes); transform: skewY(-2deg); margin: -10px 0 0; box-shadow: 0 0 60px rgba(255,46,136,0.35); }
+  .slot {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    min-height: 300px; padding: 24px; text-align: center;
+    border: 4px dashed rgba(26, 12, 46, 0.55); background: rgba(246, 244, 255, 0.22);
+    color: var(--line);
+  }
+  .slot .egg { font-size: 44px; animation: wobble 2.4s ease-in-out infinite; }
+  @keyframes wobble { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+  .slot p { margin: 0; font-family: "Silkscreen", monospace; font-size: 14px; }
 
-  /* ---------- sections ---------- */
-  section { position: relative; padding: 110px 0; }
-  .kicker { font: 400 22px/1 "VT323", monospace; color: var(--cyan); letter-spacing: 0.12em; }
-  h2 { font: 400 clamp(30px, 4vw, 48px)/1.08 "Rubik Mono One", sans-serif; text-transform: uppercase; margin: 14px 0 18px; }
-  .sub { color: var(--mute); max-width: 620px; font-size: 19px; margin: 0; }
+  /* ---------- about + footer ---------- */
+  .about { background: var(--night); padding: 64px 0; }
+  .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .about h2 { margin: 0 0 12px; font-size: clamp(22px, 3.4vw, 30px); color: var(--sun); }
+  .about p { margin: 0; font-size: 17px; line-height: 1.6; color: #e4dcff; }
+  .milk-box {
+    justify-self: center; display: grid; place-items: center; width: 150px; height: 190px;
+    background: linear-gradient(90deg, #fff 0 62%, #d7d3f0 62%);
+    border: 4px solid var(--line); box-shadow: 8px 8px 0 #12081f;
+    color: var(--sky-blue); font-family: "Silkscreen", monospace; font-size: 22px; position: relative;
+  }
+  .milk-box::before { content: ""; position: absolute; top: -26px; left: -4px; right: -4px; height: 26px; background: #fff; border: 4px solid var(--line); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .milk-box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: var(--sky-blue); }
+  .milk-box span { position: relative; z-index: 1; }
 
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
-  .feature {
-    position: relative; padding: 30px 28px 32px; border-radius: 22px;
-    background: var(--card); border: 1px solid var(--line);
-    overflow: hidden; transition: transform .25s, border-color .25s, background .25s;
-  }
-  .feature:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.07); }
-  .feature::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c, var(--pink)); }
-  .feature::after { content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -90px; border-radius: 50%; background: var(--c, var(--pink)); opacity: 0.12; filter: blur(30px); }
-  .ico {
-    width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 22px;
-    background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c);
-  }
-  .ico svg { width: 28px; height: 28px; }
-  .feature h3 { margin: 0 0 8px; font: 700 21px/1.25 "Space Grotesk"; }
-  .feature p { margin: 0; color: var(--mute); font-size: 16px; }
-
-  /* looks strip */
-  .looks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 48px; }
-  .look { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; cursor: pointer; transition: transform .2s, border-color .2s; padding: 0; color: inherit; text-align: left; }
-  .look:hover, .look.on { transform: translateY(-3px); border-color: var(--yellow); }
-  .look canvas { width: 100%; aspect-ratio: 4/3; display: block; }
-  .look span { display: block; padding: 10px 12px; font: 400 20px/1 "VT323", monospace; letter-spacing: 0.08em; background: #120e1c; }
-
-  /* tapes */
-  .tapes { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-  .deck {
-    padding: 28px; border-radius: 26px;
-    background: linear-gradient(160deg, #221c30, #110e18 70%);
-    box-shadow: 0 30px 90px -30px rgba(138,60,255,0.6), 0 0 0 1px rgba(255,255,255,0.07) inset;
-  }
-  .deck-top { display: flex; justify-content: space-between; font: 400 30px/1 "VT323", monospace; letter-spacing: 0.1em; color: #e4e4e0; margin-bottom: 22px; }
-  .deck-top span:last-child { color: var(--yellow); text-shadow: 0 0 14px rgba(255,210,63,0.6); }
-  .deck-note { margin-top: 22px; font: 400 18px/1.2 "VT323", monospace; letter-spacing: 0.08em; color: #7d7494; }
-  .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 14px; }
-  .cassette {
-    position: relative; aspect-ratio: 1.6; border-radius: 8px;
-    background: linear-gradient(180deg, #2b2638, #18151f);
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 8px 20px rgba(0,0,0,0.4);
-    opacity: 0.25; transform: translateY(6px); transition: opacity .4s, transform .4s;
-  }
-  .cassette.full { opacity: 1; transform: none; }
-  .cassette::before { /* label */
-    content: ""; position: absolute; left: 9%; right: 9%; top: 12%; height: 42%; border-radius: 3px;
-    background: var(--stripes);
-  }
-  .cassette::after { /* window with reels */
-    content: ""; position: absolute; left: 26%; right: 26%; top: 24%; height: 20%; border-radius: 10px;
-    background: radial-gradient(circle at 25% 50%, #ddd 0 18%, #333 19% 28%, transparent 29%), radial-gradient(circle at 75% 50%, #ddd 0 18%, #333 19% 28%, transparent 29%), #0d0b12;
-  }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
-  .stat { padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
-  .stat b { display: block; font: 400 40px/1 "Rubik Mono One"; }
-  .stat:nth-child(1) b { color: var(--yellow); }
-  .stat:nth-child(2) b { color: var(--pink); }
-  .stat:nth-child(3) b { color: var(--cyan); }
-  .stat span { color: var(--mute); font-size: 15px; }
-
-  /* privacy band */
-  .privacy-band {
-    display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center;
-    padding: 36px 40px; border-radius: 26px;
-    background: linear-gradient(120deg, rgba(51,225,255,0.12), rgba(138,60,255,0.12));
-    border: 1px solid rgba(51,225,255,0.25);
-  }
-  .privacy-band .shield { width: 64px; height: 64px; color: var(--cyan); }
-  .privacy-band h3 { margin: 0 0 6px; font: 700 24px/1.2 "Space Grotesk"; }
-  .privacy-band p { margin: 0; color: var(--mute); }
-
-  /* final CTA */
-  .final { text-align: center; padding: 140px 0 120px; overflow: hidden; }
-  .final h2 { font-size: clamp(34px, 6vw, 72px); }
-  .final .sub { margin: 0 auto 36px; }
-  .sun {
-    position: absolute; left: 50%; bottom: -260px; width: 560px; height: 560px; transform: translateX(-50%); border-radius: 50%;
-    background: linear-gradient(180deg, var(--yellow), var(--orange) 45%, var(--pink) 80%);
-    -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 26px, transparent 26px 34px);
-    mask-image: repeating-linear-gradient(180deg, #000 0 26px, transparent 26px 34px);
-    opacity: 0.35; filter: blur(1px); pointer-events: none;
-  }
-  .final .wrap { position: relative; }
-
-  footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: #8b81a3; font-size: 15px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-  footer nav { display: flex; gap: 24px; }
+  footer { background: #170a29; padding: 26px 0; font-size: 14px; color: #b9acd8; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
   footer a { text-decoration: none; }
-  footer a:hover { color: var(--ink); }
+  footer a:hover { color: var(--sun); }
 
-  /* reveal (CSS only, so content never stays hidden) */
-  .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
-  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-
+  @media (max-width: 720px) {
+    .about .wrap { grid-template-columns: 1fr; text-align: center; }
+    .nav-links a { padding: 8px 10px; font-size: 12px; }
+    .brand span { font-size: 18px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .grid-floor, .eyebrow .dot, .cam-top .rec i, .rise { animation: none; }
-  }
-  @media (max-width: 960px) {
-    .hero .wrap, .tapes { grid-template-columns: 1fr; gap: 44px; }
-    .features { grid-template-columns: 1fr 1fr; }
-    .looks { grid-template-columns: repeat(3, 1fr); }
-    .cam { transform: none; }
-  }
-  @media (max-width: 640px) {
-    .wrap { padding: 0 16px; }
-    .nav-links a:not(.nav-cta) { display: none; }
-    .hero { padding: 16px 0 90px; }
-    .lede { font-size: 18px; }
-    .features { grid-template-columns: 1fr; }
-    .looks { grid-template-columns: repeat(2, 1fr); }
-    .cam { padding: 12px; border-radius: 22px; }
-    section { padding: 80px 0; }
-    .stats { grid-template-columns: 1fr; }
-    .privacy-band { grid-template-columns: 1fr; padding: 28px 24px; }
-    .stat b { font-size: 34px; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#">
-      <img class="logo-mark" src="assets/icon.svg" alt="">
-      <span class="logo-word">TAPEHEAD</span>
-    </a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#looks">Looks</a>
-      <a href="#tapes">Tapes</a>
-      <a class="nav-cta" href="#get">Get the app</a>
+<div class="sky">
+  <div class="stars"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <nav class="top" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/assets/frep-logo.png" alt="">
+        <span class="px">FREP</span>
+      </a>
+      <div class="nav-links px">
+        <a href="#apps">Apps And Games</a>
+        <a href="mailto:omriswebsites@gmail.com?subject=FREP">Contact</a>
+      </div>
     </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <img class="logo-big" src="/assets/frep-logo.png" width="1280" height="1280" alt="FREP logo: a pixel-art cow and a milk carton under a sunset">
+      <h1 class="px">Fresh apps,<br>straight from the farm</h1>
+      <p>FREP makes small, playful apps and games for your phone.</p>
+      <a class="pixel-btn px" href="#apps">See Apps And Games ↓</a>
+    </div>
+  </header>
+
+  <div class="hill" aria-hidden="true">
+    <div class="fence"></div>
+    <div class="grass-edge"></div>
   </div>
-</nav>
+</div>
 
-<header class="hero">
-  <div class="grid-floor"></div>
+<main class="field" id="apps">
   <div class="wrap">
-    <div>
-      <span class="eyebrow rise"><span class="dot"></span>REC · SP · 1988</span>
-      <h1 class="rise d1"><span class="chroma">Your phone</span><br><span class="sunset-text">rewound</span></h1>
-      <p class="lede rise d2">Tapehead turns your camera into a real 80s camcorder. Soft tape picture, colour bleed, tracking glitches, the date in the corner and that warm hiss, live while you shoot.</p>
-      <div class="cta-row rise d3">
-        <a class="btn" href="#get"><span><small>Coming soon on</small>Google Play</span></a>
-        <a class="btn ghost" href="#demo">Try it here ↓</a>
-      </div>
+    <div class="section-head">
+      <h2 class="px">Apps And Games</h2>
+      <span class="count">1 APP</span>
     </div>
 
-    <div class="cam rise d2" id="demo">
-      <div class="cam-top"><span class="rec"><i></i>LIVE DEMO</span><span>TAPEHEAD · SP</span></div>
-      <div class="screen" id="screen">
-        <canvas id="view" width="480" height="360" aria-label="Live VHS demo"></canvas>
-      </div>
-      <div class="controls">
-        <div class="chips" id="presetChips"></div>
-        <div class="row">
-          <div class="chips">
-            <button class="chip fx" data-fx="track">TRACKING</button>
-            <button class="chip fx" data-fx="pause">PAUSE</button>
-            <button class="chip fx" data-fx="rew">REW</button>
+    <div class="apps">
+      <a class="app-card" href="/tapehead/">
+        <div class="app-shot" aria-hidden="true">
+          <span class="osd"><b>●</b> REC &nbsp;SP</span>
+          <img src="/assets/icon.svg" alt="">
+          <span class="date">NOV 27 2026</span>
+        </div>
+        <div class="app-body">
+          <div class="tags">
+            <span class="tag app">App</span>
+            <span class="tag android">Android</span>
+            <span class="tag soon">Coming soon</span>
           </div>
-          <label class="slider">SOFT <input type="range" id="strength" min="0" max="1" step="0.01" value="0.5"> WRECKED</label>
+          <h3>Tapehead VHS Camera</h3>
+          <p>Turns your phone camera into a real 80s camcorder: soft tape picture, colour bleed, tracking glitches and the date in the corner, live while you shoot.</p>
+          <span class="go">Open the app page →</span>
         </div>
-        <div class="row">
-          <button class="upload" id="uploadBtn">▲ TRY YOUR OWN PHOTO</button>
-          <button class="upload" id="sceneBtn" hidden>☼ BACK TO THE SUNSET</button>
-          <input type="file" id="file" accept="image/*" hidden>
-        </div>
-        <p class="hint">This is the same VHS effect the app runs on your phone. Your photo stays in your browser, nothing is uploaded.</p>
+      </a>
+
+      <div class="slot">
+        <div class="egg" aria-hidden="true">🥚</div>
+        <p>Next game hatching soon</p>
       </div>
     </div>
   </div>
-</header>
+</main>
 
-<div class="stripe"></div>
-
-<section id="features">
+<section class="about">
   <div class="wrap">
-    <div class="kicker">// FEATURES</div>
-    <h2>A camcorder in<br>your pocket</h2>
-    <p class="sub">Everything that made home videos look like home videos, built to run live on your phone.</p>
-
-    <div class="features">
-      <div class="feature" style="--c: var(--pink)">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
-        <h3>Live VHS picture</h3>
-        <p>See the tape look while you film: soft focus, colour bleed, chroma ghost, noise and that torn strip at the bottom.</p>
-      </div>
-      <div class="feature" style="--c: var(--yellow)">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 3 12 3-9 2 6 2-3h4"/></svg></div>
-        <h3>Real tape sound</h3>
-        <p>Audio gets the full treatment too: tape wobble, muffled highs, soft saturation, hiss and a little mains hum.</p>
-      </div>
-      <div class="feature" style="--c: var(--cyan)">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></svg></div>
-        <h3>Old-school zoom</h3>
-        <p>A W/T rocker with a slow motor, just like a real camcorder. Pinch works too, with the zoom bar on screen.</p>
-      </div>
-      <div class="feature" style="--c: var(--orange)">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-        <h3>VCR date stamp</h3>
-        <p>The chunky pixel date and time in the corner. Use today's date, or set any day you like.</p>
-      </div>
-      <div class="feature" style="--c: var(--purple)">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></div>
-        <h3>Convert your gallery</h3>
-        <p>Already have the shot? Pick any video or photo from your gallery and turn it into a tape.</p>
-      </div>
-      <div class="feature" style="--c: var(--red)">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M20 4v16M4 12h16"/><path d="m9 8-3 4 3 4M15 8l3 4-3 4"/></svg></div>
-        <h3>Tape effects</h3>
-        <p>Hit TRACKING for a glitch, REW to rewind the last second, PAUSE for that shaky freeze frame.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="looks" style="padding-top: 0">
-  <div class="wrap">
-    <div class="kicker">// LOOKS</div>
-    <h2>Pick your tape</h2>
-    <p class="sub">Five looks, from a crisp new cassette to one that's been in a hot car since 1991. NATURAL keeps your real colours. Tap one to load it in the demo.</p>
-    <div class="looks" id="looksGrid"></div>
-  </div>
-</section>
-
-<div class="stripe" style="transform: skewY(2deg)"></div>
-
-<section id="tapes">
-  <div class="wrap tapes">
     <div>
-      <div class="kicker">// TAPES</div>
-      <h2>Free tapes<br>every day</h2>
-      <p class="sub">Every video, photo and gallery conversion uses one tape. You get new tapes every day for free, and you can always earn more.</p>
-      <div class="stats">
-        <div class="stat"><b>10</b><span>new tapes every day</span></div>
-        <div class="stat"><b>50</b><span>tapes on your shelf, max</span></div>
-        <div class="stat"><b>+10</b><span>for watching 3 short ads</span></div>
-      </div>
+      <h2 class="px">Who is FREP?</h2>
+      <p>FREP is a small independent studio making phone apps and games. Everything is made with care, kept simple, and free to try.</p>
     </div>
-    <div class="deck" aria-hidden="true">
-      <div class="deck-top"><span>TAPES</span><span id="tapeCount">00/50</span></div>
-      <div class="shelf" id="shelf"></div>
-      <div class="deck-note">1 TAPE PER VIDEO OR PHOTO · NEW TAPES EVERY DAY</div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top: 0">
-  <div class="wrap">
-    <div class="privacy-band">
-      <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-      <div>
-        <h3>Your tapes stay on your phone</h3>
-        <p>No account, no cloud. Everything you record is saved straight to your own gallery and never uploaded. The internet is only used for the optional ads that earn extra tapes.</p>
-      </div>
-      <a class="btn ghost" href="privacy/">Privacy policy</a>
-    </div>
-  </div>
-</section>
-
-<section class="final" id="get">
-  <div class="sun"></div>
-  <div class="wrap">
-    <div class="kicker">// PRESS PLAY</div>
-    <h2><span class="chroma">Be kind</span><br><span class="sunset-text">rewind</span></h2>
-    <p class="sub">Tapehead VHS Camera is coming soon to Google Play for Android.</p>
-    <a class="btn" href="mailto:omriswebsites@gmail.com?subject=Tapehead"><span><small>Coming soon on</small>Google Play</span></a>
+    <div class="milk-box" aria-hidden="true"><span>MILK</span></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Tapehead VHS Camera</span>
-    <nav>
-      <a href="privacy/">Privacy Policy</a>
-      <a href="terms/">Terms of Use</a>
-      <a href="accessibility/">Accessibility</a>
+    <span>© 2026 FREP</span>
+    <nav aria-label="Footer">
+      <a href="/tapehead/">Tapehead</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+      <a href="/accessibility/">Accessibility</a>
       <a href="mailto:omriswebsites@gmail.com">Contact</a>
     </nav>
   </div>
 </footer>
 
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-
-  // ---------- the 80s sunset that the camcorder is pointed at ----------
-  const SW = 640, SH = 480;
-  const scene = document.createElement("canvas"); scene.width = SW; scene.height = SH;
-  const sg = scene.getContext("2d");
-  const stars = Array.from({ length: 70 }, () => [Math.random() * SW, Math.random() * 210, Math.random()]);
-  const horizon = 318;
-
-  function palm(x, y, h, lean, t, flip) {
-    const sway = Math.sin(t * 0.9 + x) * 0.05;
-    sg.save(); sg.translate(x, y); sg.scale(flip, 1);
-    sg.fillStyle = "#12061f"; sg.strokeStyle = "#12061f";
-    // trunk
-    sg.lineWidth = 14; sg.lineCap = "round";
-    const tx = lean * h, ty = -h;
-    sg.beginPath(); sg.moveTo(0, 0); sg.quadraticCurveTo(lean * h * 0.15, -h * 0.55, tx, ty); sg.stroke();
-    sg.lineWidth = 9; sg.beginPath(); sg.moveTo(tx * 0.6, ty * 0.6); sg.quadraticCurveTo(lean * h * 0.4, -h * 0.85, tx, ty); sg.stroke();
-    // fronds
-    sg.translate(tx, ty); sg.rotate(sway);
-    const fr = [[-2.9, 1.0], [-2.4, 1.1], [-1.8, 0.95], [-1.2, 1.0], [-0.6, 1.05], [-0.15, 0.9], [0.3, 0.75], [-3.3, 0.8]];
-    for (const [a, len] of fr) {
-      const L = h * 0.62 * len, ang = a + Math.sin(t * 1.3 + a * 3) * 0.04;
-      sg.save(); sg.rotate(ang);
-      sg.beginPath();
-      sg.moveTo(0, 0);
-      sg.quadraticCurveTo(L * 0.5, -L * 0.28, L, L * 0.22);
-      sg.quadraticCurveTo(L * 0.5, -L * 0.08, 0, 0);
-      sg.fill();
-      for (let i = 1; i < 9; i++) { // leaflets
-        const u = i / 9, px = L * u, py = -L * 0.28 * Math.sin(Math.PI * u) * 0.9 + L * 0.22 * u * u;
-        sg.beginPath(); sg.moveTo(px, py); sg.lineTo(px + 10, py + 26 * (1 - u * 0.5)); sg.lineWidth = 3; sg.stroke();
-      }
-      sg.restore();
-    }
-    sg.beginPath(); sg.arc(0, 4, 9, 0, 7); sg.fill();
-    sg.restore();
-  }
-
-  function drawScene(t) {
-    const sky = sg.createLinearGradient(0, 0, 0, horizon);
-    sky.addColorStop(0, "#1b0b44"); sky.addColorStop(0.45, "#5c1a7e"); sky.addColorStop(0.75, "#d23a74"); sky.addColorStop(1, "#ff8a3d");
-    sg.fillStyle = sky; sg.fillRect(0, 0, SW, horizon);
-    for (const [x, y, b] of stars) { sg.fillStyle = `rgba(255,240,255,${0.25 + 0.5 * b * (0.6 + 0.4 * Math.sin(t * 2 + x))})`; sg.fillRect(x, y, 1.5, 1.5); }
-    // sun with the classic cut stripes
-    const sy = 236 + Math.sin(t * 0.25) * 6, sr = 104;
-    const sun = sg.createLinearGradient(0, sy - sr, 0, sy + sr);
-    sun.addColorStop(0, "#fff17a"); sun.addColorStop(0.45, "#ffb03a"); sun.addColorStop(0.85, "#ff3f7f");
-    sg.fillStyle = sun; sg.beginPath(); sg.arc(SW / 2, sy, sr, 0, 7); sg.fill();
-    sg.fillStyle = sky;
-    for (let i = 0; i < 7; i++) { const y = sy + 4 + i * 15 + ((t * 6) % 15), hgt = 2 + i * 1.4; sg.fillRect(SW / 2 - sr, y, sr * 2, hgt); }
-    // clouds
-    sg.fillStyle = "rgba(90,20,110,0.55)";
-    for (let i = 0; i < 4; i++) { const cx = ((i * 190 + t * (8 + i * 3)) % (SW + 300)) - 150, cy = 120 + i * 34; sg.beginPath(); sg.ellipse(cx, cy, 110 - i * 12, 7, 0, 0, 7); sg.fill(); }
-    // mountains
-    sg.fillStyle = "#3a0f55"; sg.beginPath(); sg.moveTo(0, horizon);
-    for (let x = 0; x <= SW; x += 20) sg.lineTo(x, horizon - 30 - 26 * Math.abs(Math.sin(x * 0.011 + 1.3)) - 14 * Math.sin(x * 0.037));
-    sg.lineTo(SW, horizon); sg.fill();
-    sg.fillStyle = "#24093a"; sg.beginPath(); sg.moveTo(0, horizon);
-    for (let x = 0; x <= SW; x += 16) sg.lineTo(x, horizon - 8 - 22 * Math.max(0, Math.sin(x * 0.009 - 0.4)) - 6 * Math.sin(x * 0.05));
-    sg.lineTo(SW, horizon); sg.fill();
-    // sea
-    const sea = sg.createLinearGradient(0, horizon, 0, SH);
-    sea.addColorStop(0, "#3b1460"); sea.addColorStop(1, "#0c0420");
-    sg.fillStyle = sea; sg.fillRect(0, horizon, SW, SH - horizon);
-    // sun glitter on the water
-    for (let i = 0; i < 26; i++) {
-      const y = horizon + 4 + i * i * 0.26 + i * 2.2;
-      if (y > SH) break;
-      const w = (sr * 1.5) * (1 - i / 34) * (0.55 + 0.45 * Math.sin(t * 2.2 + i * 1.7));
-      const x = SW / 2 + Math.sin(t * 1.4 + i) * 8;
-      sg.fillStyle = i < 8 ? "rgba(255,200,90,0.85)" : "rgba(255,90,140,0.6)";
-      sg.fillRect(x - w / 2, y, w, 1.6 + i * 0.12);
-    }
-    // birds
-    sg.strokeStyle = "#1a0830"; sg.lineWidth = 2;
-    for (let i = 0; i < 3; i++) {
-      const bx = ((t * 22 + i * 70) % (SW + 120)) - 60, by = 140 + i * 18 + Math.sin(t * 2 + i) * 6, f = Math.sin(t * 9 + i * 2) * 4;
-      sg.beginPath(); sg.moveTo(bx - 8, by - f); sg.lineTo(bx, by); sg.lineTo(bx + 8, by - f); sg.stroke();
-    }
-    // beach + palms in front
-    sg.fillStyle = "#12061f";
-    sg.beginPath(); sg.moveTo(0, SH); sg.lineTo(0, 420); sg.quadraticCurveTo(110, 398, 250, 452); sg.lineTo(260, SH); sg.fill();
-    sg.beginPath(); sg.moveTo(SW, SH); sg.lineTo(SW, 410); sg.quadraticCurveTo(540, 405, 450, 468); sg.lineTo(440, SH); sg.fill();
-    palm(70, 440, 250, 0.18, t, 1);
-    palm(150, 452, 170, 0.28, t + 1.7, 1);
-    palm(585, 436, 230, 0.2, t + 0.9, -1);
-  }
-
-  // ---------- VHS shader (the same file the phone runs) ----------
-  const view = $("view");
-  const gl = view.getContext("webgl", { antialias: false, preserveDrawingBuffer: true });
-  let presets = [], current = 0, userImg = null, userAspect = 4 / 3;
-  const fx = { track: 0, pause: 0, rew: 0 };
-
-  function parseFont(src) {
-    const g = {}; let name = null, rows = null;
-    for (const raw of src.split("\n")) {
-      const line = raw.replace(/\r$/, "");
-      if (line.startsWith("# ")) continue;
-      if (!line.length) { if (name !== null) g[name] = rows; name = null; continue; }
-      if (name === null) { name = line; rows = []; } else rows.push(line);
-    }
-    if (name !== null) g[name] = rows;
-    return g;
-  }
-  const tokens = (s) => { const o = []; for (let i = 0; i < s.length; i++) { if (s[i] === "{") { const e = s.indexOf("}", i); o.push(s.slice(i, e + 1)); i = e; } else o.push(s[i]); } return o; };
-  const measure = (font, s, cw) => { let w = 0; for (const t of tokens(s)) w += (font[t] ? font[t][0].length + 1 : 4) * cw; return w - cw; };
-  function drawText(g, font, s, x, y, cw, ch, color, o) {
-    for (const pass of [0, 1]) {
-      let cx = x;
-      for (const t of tokens(s)) {
-        const glyph = font[t];
-        if (!glyph) { cx += 4 * cw; continue; }
-        g.fillStyle = pass === 0 ? "#000" : (t === "{DOT}" ? "#ff3030" : color);
-        glyph.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === "#") {
-          if (pass === 0) g.fillRect(cx + c * cw - o, y + r * ch - o, cw + 2 * o, ch + 2 * o);
-          else g.fillRect(cx + c * cw, y + r * ch, cw + 0.5, ch + 0.5);
-        } });
-        cx += (glyph[0].length + 1) * cw;
-      }
-    }
-  }
-  function drawOsd(g, font, W, H, mode) {
-    g.clearRect(0, 0, W, H);
-    const s = Math.min(W, H) / 720 * 1.1, cw = 4.9 * s, ch = 6.3 * s, o = 0.9 * s;
-    const x0 = 0.1 * W, y1 = 0.15 * H, y2 = y1 + 52 * s, xr = W - 0.1 * W;
-    const white = "#e4e4e0", green = "#66dd5e";
-    drawText(g, font, "{CASSETTE}", x0, y1, cw, ch, white, o);
-    drawText(g, font, "TBC", x0, y2, cw, ch, green, o);
-    const l1 = mode === "rew" ? "SP  {REW}" : mode === "pause" ? "SP  {PAUSE}" : "SP  {PLAY}";
-    drawText(g, font, l1, xr - 40 * s - measure(font, l1, cw), y1, cw, ch, white, o);
-    const n = new Date(), h = n.getHours() % 12 || 12;
-    const t = `${h}:${String(n.getMinutes()).padStart(2, "0")} ${n.getHours() < 12 ? "AM" : "PM"}`;
-    const d = `${MON[n.getMonth()]} ${n.getDate()}. ${String(n.getFullYear() % 100).padStart(2, "0")}`;
-    drawText(g, font, t, xr - measure(font, t, cw), y2, cw, ch, white, o);
-    drawText(g, font, d, xr - measure(font, d, cw), 0.81 * H, cw, ch, white, o);
-  }
-
-  function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
-  function tex() { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; }
-
-  async function start() {
-    if (!gl) throw new Error("no webgl");
-    const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r; });
-    const [vs, fs, fontSrc, ps] = await Promise.all([
-      get("assets/vhs.vert").then((r) => r.text()), get("assets/vhs.frag").then((r) => r.text()),
-      get("assets/vhsfont.txt").then((r) => r.text()), get("assets/presets.json").then((r) => r.json()),
-    ]);
-    presets = ps;
-    const font = parseFont(fontSrc);
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    gl.useProgram(prog);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(prog, "aPos"); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; const u = (n) => (U[n] ??= gl.getUniformLocation(prog, n));
-
-    const srcTex = tex(), osdTex = tex();
-    const osd = document.createElement("canvas"), og = osd.getContext("2d");
-    const W = view.width, H = view.height;
-    osd.width = W; osd.height = H;
-    let osdKey = "";
-
-    const t0 = performance.now();
-    function frame() {
-      draw((performance.now() - t0) / 1000, current);
-      requestAnimationFrame(frame);
-    }
-    function draw(t, which) {
-      const p = presets[which];
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcTex);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      if (userImg) { if (frame.uploaded !== userImg) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, userImg); frame.uploaded = userImg; } }
-      else { if (!fx.pause) drawScene(t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene); frame.uploaded = null; }
-      gl.uniform1i(u("uSrc"), 0);
-
-      const mode = fx.rew ? "rew" : fx.pause ? "pause" : "play";
-      const key = mode + new Date().getMinutes();
-      if (key !== osdKey) {
-        drawOsd(og, font, W, H, mode); osdKey = key;
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, osdTex);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, osd);
-      }
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, osdTex); gl.uniform1i(u("uOsd"), 1);
-
-      // crop to 4:3, a touch of zoom, and a handheld wobble; image rows load top-first, so flip v
-      const outA = W / H, srcA = userImg ? userAspect : SW / SH;
-      let sx = 1, sy = 1;
-      if (srcA > outA) sx = outA / srcA; else sy = srcA / outA;
-      const z = 1.05; sx /= z; sy /= z;
-      const hx = fx.pause ? 0 : Math.sin(t * 0.7) * 0.006 + Math.sin(t * 1.9) * 0.003;
-      const hy = fx.pause ? 0 : Math.sin(t * 0.9 + 1) * 0.005 + Math.sin(t * 2.3) * 0.002;
-      gl.uniformMatrix4fv(u("uTexM"), false, new Float32Array([sx, 0, 0, 0, 0, -sy, 0, 0, 0, 0, 1, 0, 0.5 - sx / 2 + hx, 0.5 + sy / 2 + hy, 0, 1]));
-      gl.uniform2f(u("uRes"), W, H);
-      gl.uniform1f(u("uTime"), t % 1000);
-      gl.uniform1f(u("uStrength"), parseFloat($("strength").value));
-      gl.uniform3fv(u("uTint"), p.tint);
-      gl.uniform1f(u("uGrade"), p.grade ?? 1);
-      for (const k of ["sat", "lift", "contrast", "bright", "sharp", "lumaBlur", "chromaBlur", "chromaShift", "noise", "jitter", "wear"]) gl.uniform1f(u("u" + k[0].toUpperCase() + k.slice(1)), p[k]);
-      gl.uniform1f(u("uTrack"), fx.track); gl.uniform1f(u("uRew"), fx.rew); gl.uniform1f(u("uPause"), fx.pause);
-      gl.uniform1f(u("uStatic"), 0); gl.uniform1f(u("uBlue"), 0); gl.uniform1f(u("uRoll"), 0); gl.uniform1f(u("uOsdOn"), 1);
-      gl.viewport(0, 0, W, H);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-
-    buildChips();
-    // the looks grid: the sunset through each preset, drawn once with the same shader
-    const grid = $("looksGrid");
-    presets.forEach((p, i) => {
-      const b = document.createElement("button"); b.className = "look";
-      const c = document.createElement("canvas"); c.width = 320; c.height = 240;
-      const name = document.createElement("span"); name.textContent = p.name;
-      b.append(c, name);
-      b.onclick = () => { setPreset(i); $("demo").scrollIntoView({ behavior: "smooth", block: "center" }); };
-      grid.append(b);
-      draw(3.2, i);
-      c.getContext("2d").drawImage(view, 0, 0, c.width, c.height);
-    });
-    setPreset(0);
-    frame();
-  }
-
-  function setPreset(i) {
-    current = i;
-    document.querySelectorAll("#presetChips .chip").forEach((c, j) => c.classList.toggle("on", j === i));
-    document.querySelectorAll("#looksGrid .look").forEach((c, j) => c.classList.toggle("on", j === i));
-  }
-  function buildChips() {
-    const box = $("presetChips");
-    presets.forEach((p, i) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = p.name; b.onclick = () => setPreset(i); box.append(b); });
-    setPreset(0);
-  }
-  document.querySelectorAll(".chip.fx").forEach((b) => (b.onclick = () => { const k = b.dataset.fx; fx[k] = fx[k] ? 0 : 1; if (k === "rew" && fx.rew) fx.pause = 0; if (k === "pause" && fx.pause) fx.rew = 0; document.querySelectorAll(".chip.fx").forEach((c) => c.classList.toggle("on", !!fx[c.dataset.fx])); }));
-
-  // your own photo: decoded in the browser, never sent anywhere
-  function useFile(f) {
-    if (!f || !f.type.startsWith("image/")) return;
-    const img = new Image();
-    img.onload = () => {
-      const max = 1024, k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      userImg = c; userAspect = c.width / c.height;
-      $("sceneBtn").hidden = false; URL.revokeObjectURL(img.src);
-    };
-    img.src = URL.createObjectURL(f);
-  }
-  $("uploadBtn").onclick = () => $("file").click();
-  $("file").onchange = (e) => useFile(e.target.files[0]);
-  $("sceneBtn").onclick = () => { userImg = null; $("sceneBtn").hidden = true; };
-  const scr = $("screen");
-  scr.addEventListener("dragover", (e) => { e.preventDefault(); scr.classList.add("drag"); });
-  scr.addEventListener("dragleave", () => scr.classList.remove("drag"));
-  scr.addEventListener("drop", (e) => { e.preventDefault(); scr.classList.remove("drag"); useFile(e.dataTransfer.files[0]); });
-
-  // shelf of cassettes filling up
-  const shelf = $("shelf");
-  for (let i = 0; i < 10; i++) { const c = document.createElement("div"); c.className = "cassette"; shelf.append(c); }
-  let filled = 0;
-  setInterval(() => {
-    filled = (filled + 1) % 13;
-    const n = Math.min(filled, 10);
-    [...shelf.children].forEach((c, i) => c.classList.toggle("full", i < n));
-    $("tapeCount").textContent = String(n).padStart(2, "0") + "/50";
-  }, 420);
-
-  start().catch((e) => {
-    // no WebGL: show the plain sunset so the hero is never empty
-    console.warn(e);
-    const g2 = view.getContext("2d");
-    const loop = (ts) => { drawScene(ts / 1000); g2 && g2.drawImage(scene, 0, 0, view.width, view.height); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-  });
-})();
-</script>
 </body>
 </html>
