@@ -172,7 +172,6 @@
     filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.45));
   }
   /* Shiny Rug card: same shape as the app card, with its own art and two buttons */
-  article.app-card:hover { transform: none; box-shadow: 0 8px 0 var(--line); }
   .app-shot.rug { background: linear-gradient(180deg, #82d66c 0%, #2fb35a 100%); }
   .app-shot.rug::before { display: none; }
   .app-shot.rug img { width: 134px; height: 134px; border-radius: 24px; border: 4px solid var(--line); }
@@ -183,6 +182,7 @@
   }
   .actions .alt { background: var(--milk); }
   .actions span { background: #d9d4ea; color: #4a3d66; box-shadow: none; cursor: default; }
+  article.app-card:hover { transform: none; box-shadow: 0 8px 0 var(--line); }
   .app-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .tags { display: flex; gap: 8px; flex-wrap: wrap; }
   .tag { font-family: "Silkscreen", monospace; font-size: 11px; padding: 4px 8px; border: 2px solid var(--line); }
@@ -318,9 +318,10 @@
             <span class="tag plain">#free</span>
           </div>
           <div class="actions">
-            <!-- TODO: swap each <span> for <a href="..."> once the public APK and privacy policy links exist -->
+            <!-- TODO: swap the download <span> for <a href="..."> once there is a public APK link -->
+            <a href="/shiny-rug/">Game page →</a>
             <span aria-disabled="true">Download: soon</span>
-            <span aria-disabled="true">Privacy policy: soon</span>
+            <a class="alt" href="/shiny-rug/privacy/">Privacy policy</a>
           </div>
         </div>
       </article>
@@ -348,6 +349,7 @@
     <span>© 2026 FREP</span>
     <nav aria-label="Footer">
       <a href="/tapehead/">Tapehead</a>
+      <a href="/shiny-rug/">Shiny Rug</a>
       <a href="/privacy/">Privacy Policy</a>
       <a href="/terms/">Terms of Use</a>
       <a href="/accessibility/">Accessibility</a>
