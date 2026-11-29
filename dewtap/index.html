@@ -3,93 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dewtap Auto Clicker - FREP</title>
+<title>Dewtap Auto Clicker</title>
 <meta name="description" content="Repeat taps, swipes and recorded touches on your Android phone.">
-<meta name="theme-color" content="#2a1450">
-<link rel="icon" href="/assets/frep-logo.png" type="image/png">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="/dewtap/icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #24113f; --plum: #4a1f6e; --magenta: #c33b7c; --sun: #ffd56b;
-    --grass: #5cc443; --milk: #f6f4ff; --ink: #22133a; --line: #1a0c2e; --pink: #ffb3d1;
+    --bg: #0c0c0e;
+    --text: #f4f5f7;
+    --dim: rgba(244, 245, 247, 0.62);
+    --faint: rgba(244, 245, 247, 0.42);
+    --glass: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035) 55%, rgba(255,255,255,0.07));
+    --edge: rgba(255, 255, 255, 0.14);
+    --blue: #3f6cff;
+    --sky: #6fc8ff;
+    --violet: #8a3fd1;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0; min-height: 100vh; color: var(--milk);
-    font-family: "Nunito", system-ui, sans-serif; background: var(--night);
-    background-image:
-      radial-gradient(2px 2px at 10% 14%, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 30% 8%, #ffe9a8 50%, transparent 51%),
-      radial-gradient(3px 3px at 62% 18%, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 84% 10%, #d9c8ff 50%, transparent 51%),
-      linear-gradient(180deg, #1d0d38 0%, #2f1457 45%, #5a1f78 100%);
-    background-attachment: fixed;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   a { color: inherit; }
-  .wrap { width: min(760px, 100% - 32px); margin: 0 auto; }
-  .px { font-family: "Silkscreen", monospace; letter-spacing: 0.02em; }
+  .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; position: relative; z-index: 1; }
 
-  nav { padding: 18px 0; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; }
-  .brand img { width: 40px; height: 40px; image-rendering: pixelated; }
-  .nav-links a {
-    text-decoration: none; padding: 9px 14px; font-family: "Silkscreen", monospace; font-size: 13px;
-    background: rgba(26, 12, 46, 0.45); border: 2px solid rgba(255, 255, 255, 0.25);
-  }
-  .nav-links a:hover { border-color: var(--sun); }
+  /* soft grey orbs, like the app background, plus a blue glow from the icon */
+  .orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4a50, #1c1c20 70%); opacity: 0.75; animation: float 22s ease-in-out infinite; }
+  .orb.o1 { width: 520px; height: 520px; right: -170px; top: -150px; }
+  .orb.o2 { width: 420px; height: 420px; left: -230px; top: 42%; animation-delay: -8s; }
+  .orb.o3 { width: 360px; height: 360px; right: -120px; bottom: -160px; animation-delay: -14s; }
+  .glow { position: absolute; width: 640px; height: 640px; left: 50%; top: -260px; transform: translateX(-80%); border-radius: 50%;
+          background: radial-gradient(circle, rgba(63,108,255,0.30), rgba(138,63,209,0.12) 45%, transparent 70%); filter: blur(10px); }
+  @keyframes float { 50% { transform: translate(-24px, 30px); } }
 
-  .card {
-    margin: 48px auto 0; padding: 36px 32px; background: var(--milk); color: var(--ink);
-    border: 4px solid var(--line); box-shadow: 0 10px 0 var(--line);
-    text-align: center;
+  .glass {
+    position: relative; background: var(--glass);
+    border: 1px solid var(--edge); border-radius: 28px;
+    -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 24px 60px rgba(0,0,0,0.45);
   }
-  .icon {
-    width: 128px; height: 128px; image-rendering: pixelated; display: block; margin: -86px auto 18px;
-    background: var(--sun); border: 4px solid var(--line); box-shadow: 0 6px 0 var(--line); padding: 10px;
+
+  /* nav */
+  nav { padding: 20px 0; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 20px; }
+  .brand img { width: 38px; height: 38px; border-radius: 50%; }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: 99px; color: var(--dim); border: 1px solid transparent; transition: 0.2s; }
+  .nav-links a:hover { color: var(--text); border-color: var(--edge); background: rgba(255,255,255,0.05); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; padding: 48px 0 72px; }
+  .app-icon { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 18px 50px rgba(63,108,255,0.45); animation: in 0.8s ease-out both; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 18px; animation: in 0.8s 0.08s ease-out both; }
+  .chip { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; padding: 7px 13px; border-radius: 99px; border: 1px solid var(--edge); background: rgba(255,255,255,0.06); color: var(--dim); }
+  .chip b { color: var(--sky); font-weight: 600; }
+  h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.0; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 20px; animation: in 0.8s 0.12s ease-out both; }
+  h1 span { background: linear-gradient(100deg, #9fdcff, #5b84ff 45%, #a874ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; color: var(--dim); margin: 0 0 34px; max-width: 30ch; animation: in 0.8s 0.18s ease-out both; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; animation: in 0.8s 0.24s ease-out both; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 24px; border-radius: 99px; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
+  .btn.primary { color: #fff; background: linear-gradient(135deg, #5fb8ff, #3f6cff 55%, #7b3fd6); box-shadow: 0 12px 34px rgba(63,108,255,0.45), inset 0 1px 0 rgba(255,255,255,0.35); }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(63,108,255,0.55), inset 0 1px 0 rgba(255,255,255,0.35); }
+  .btn.ghost { border: 1px solid var(--edge); background: rgba(255,255,255,0.06); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .btn.ghost:hover { background: rgba(255,255,255,0.11); }
+  .btn:focus-visible, .nav-links a:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+  @keyframes in { from { opacity: 0; transform: translateY(14px); } }
+
+  /* phone: the app's home screen, rebuilt in HTML */
+  .phone-wrap { position: relative; display: flex; justify-content: center; animation: in 1s 0.2s ease-out both; }
+  .phone {
+    position: relative; width: min(340px, 100%); aspect-ratio: 9 / 19.5; border-radius: 48px; padding: 12px;
+    background: linear-gradient(145deg, #2a2a2f, #0e0e10); border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 50px 100px rgba(0,0,0,0.7), 0 0 0 2px #050506, inset 0 1px 0 rgba(255,255,255,0.15);
+    transform: rotate(-3deg);
   }
-  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 0 0 14px; font-weight: 800; }
-  .lede { font-size: clamp(17px, 2.4vw, 20px); font-weight: 700; margin: 0 auto 26px; max-width: 520px; }
-  .tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
-  .tag { font-family: "Silkscreen", monospace; font-size: 12px; padding: 5px 10px; border: 2px solid var(--line); background: var(--pink); }
-  .tag.green { background: var(--grass); }
-  .pixel-btn {
-    display: inline-block; padding: 14px 22px; font-family: "Silkscreen", monospace; font-size: 14px;
-    text-decoration: none; color: var(--ink); background: var(--sun);
-    border: 3px solid var(--line); box-shadow: 0 6px 0 var(--line);
+  .screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: #0c0c0e; padding: 44px 16px 16px; }
+  .screen .orb { position: absolute; opacity: 0.85; animation: none; }
+  .screen .s1 { width: 230px; height: 230px; right: -90px; top: -60px; }
+  .screen .s2 { width: 190px; height: 190px; left: -120px; top: 46%; }
+  .screen .s3 { width: 170px; height: 170px; right: -80px; bottom: -50px; }
+  .screen > * { position: relative; }
+  .s-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .s-head img { width: 34px; height: 34px; border-radius: 50%; }
+  .s-head b { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .s-card { border-radius: 20px; padding: 13px 14px; margin-bottom: 14px; }
+  .s-ready { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+  .s-ready i { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.7); animation: blink 2.4s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: 0.35; } }
+  .s-note { font-size: 11px; color: var(--dim); margin-top: 5px; }
+  .s-label { font-size: 9.5px; letter-spacing: 0.14em; color: var(--dim); font-weight: 600; margin: 4px 0 7px 4px; }
+  .s-list { border-radius: 20px; padding: 2px 12px; margin-bottom: 14px; }
+  .s-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; }
+  .s-row + .s-row { border-top: 1px solid rgba(255,255,255,0.08); }
+  .s-row svg { width: 20px; height: 20px; flex: none; }
+  .s-row div { flex: 1; min-width: 0; }
+  .s-row strong { display: block; font-size: 12.5px; font-weight: 600; }
+  .s-row small { display: block; font-size: 10px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s-row em { font-style: normal; color: var(--faint); font-size: 14px; }
+  .s-empty { font-size: 10.5px; color: var(--dim); }
+  /* a tap ripple playing on the screen */
+  .tap { position: absolute; left: 62%; top: 52%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: rgba(111,200,255,0.9); box-shadow: 0 0 18px rgba(111,200,255,0.9); animation: tap 1.6s ease-out infinite; }
+  .tap::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(111,200,255,0.8); animation: ring 1.6s ease-out infinite; }
+  @keyframes tap { 0%, 100% { transform: scale(0.6); opacity: 0; } 10% { transform: scale(1); opacity: 1; } 45% { opacity: 0; } }
+  @keyframes ring { 0% { transform: scale(1); opacity: 0.9; } 60%, 100% { transform: scale(4.5); opacity: 0; } }
+
+  /* modes */
+  .section-label { font-size: 13px; letter-spacing: 0.16em; font-weight: 600; color: var(--dim); margin: 0 0 18px 6px; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .mode { padding: 28px 26px 30px; transition: transform 0.25s, border-color 0.25s; }
+  .mode:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.24); }
+  .mode .ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 20px;
+               background: linear-gradient(135deg, rgba(111,200,255,0.22), rgba(63,108,255,0.18)); border: 1px solid rgba(111,200,255,0.25); }
+  .mode .ico svg { width: 26px; height: 26px; }
+  .mode h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .mode p { margin: 0; color: var(--dim); font-size: 16px; line-height: 1.5; }
+
+  .stop { display: flex; align-items: center; gap: 18px; padding: 22px 26px; margin-top: 18px; }
+  .stop .dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(255,255,255,0.8); flex: none; }
+  .stop p { margin: 0; font-size: 17px; font-weight: 500; }
+  .stop p span { color: var(--dim); font-weight: 400; }
+
+  /* about list, like the app */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 72px; }
+  .list { padding: 6px 24px; }
+  .list a, .list div.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; text-decoration: none; font-size: 17px; font-weight: 500; }
+  .list > * + * { border-top: 1px solid rgba(255,255,255,0.09); }
+  .list a span:last-child { color: var(--faint); font-size: 22px; transition: transform 0.2s; }
+  .list a:hover span:last-child { transform: translateX(4px); color: var(--text); }
+  .list small { color: var(--dim); font-size: 15px; font-weight: 400; }
+  .frep { display: flex; align-items: center; gap: 18px; padding: 28px; }
+  .frep img { width: 64px; height: 64px; image-rendering: pixelated; border-radius: 16px; }
+  .frep h3 { margin: 0 0 4px; font-size: 20px; }
+  .frep p { margin: 0; color: var(--dim); }
+
+  footer { padding: 64px 0 36px; text-align: center; color: var(--faint); font-size: 14px; }
+  footer a { color: var(--dim); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 24px; text-align: center; }
+    .app-icon { margin: 0 auto; display: block; }
+    .chips, .actions { justify-content: center; }
+    .lede { margin-left: auto; margin-right: auto; }
+    .modes, .about { grid-template-columns: 1fr; }
+    .phone { transform: none; }
   }
-  .pixel-btn:hover { transform: translateY(3px); box-shadow: 0 3px 0 var(--line); }
-  .contact { margin: 26px 0 0; font-size: 16px; font-weight: 700; }
-  .contact a { color: var(--magenta); }
-  footer { text-align: center; padding: 40px 0 28px; font-size: 14px; opacity: 0.85; font-weight: 700; }
-  footer a { color: var(--sun); }
-  @media (max-width: 480px) { .card { padding: 30px 20px; } }
+  @media (max-width: 420px) { .nav-links a:not(:last-child) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="orbs" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+</div>
+
 <nav>
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/frep-logo.png" alt="" width="40" height="40">FREP</a>
-    <div class="nav-links"><a href="/dewtap/privacy/">Privacy</a></div>
+    <a class="brand" href="/dewtap/"><img src="/dewtap/icon.png" alt="" width="38" height="38">Dewtap</a>
+    <div class="nav-links">
+      <a href="#modes">Modes</a>
+      <a href="/dewtap/privacy/">Privacy</a>
+      <a href="mailto:omriswebsites@gmail.com">Contact</a>
+    </div>
   </div>
 </nav>
 
 <main class="wrap">
-  <section class="card">
-    <img class="icon" src="/assets/frep-logo.png" alt="" width="128" height="128">
-    <div class="tags"><span class="tag green">Android</span><span class="tag">Auto clicker</span></div>
-    <h1>Dewtap Auto Clicker</h1>
-    <p class="lede">Repeat taps, swipes and recorded touches on your Android phone.</p>
-    <a class="pixel-btn" href="/dewtap/privacy/">Privacy policy</a>
-    <p class="contact">Contact: <a href="mailto:omriswebsites@gmail.com">omriswebsites@gmail.com</a></p>
+  <section class="hero">
+    <div>
+      <img class="app-icon" src="/dewtap/icon.png" alt="Dewtap icon" width="96" height="96">
+      <div class="chips"><span class="chip"><b>Android</b></span><span class="chip">Auto clicker</span><span class="chip">No account</span></div>
+      <h1>Dewtap <span>Auto Clicker</span></h1>
+      <p class="lede">Repeat taps, swipes and recorded touches on your Android phone.</p>
+      <div class="actions">
+        <a class="btn primary" href="#modes">See how it works</a>
+        <a class="btn ghost" href="/dewtap/privacy/">Privacy policy</a>
+      </div>
+    </div>
+
+    <div class="phone-wrap" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="orb s1"></div><div class="orb s2"></div><div class="orb s3"></div>
+          <div class="s-head"><img src="/dewtap/icon.png" alt=""><b>Dewtap</b></div>
+          <div class="glass s-card">
+            <div class="s-ready"><i></i>Ready</div>
+            <div class="s-note">A volume button stops playback at any time.</div>
+          </div>
+          <div class="s-label">NEW SETUP</div>
+          <div class="glass s-list">
+            <div class="s-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg>
+              <div><strong>Single point</strong><small>Repeat one tap</small></div><em>›</em>
+            </div>
+            <div class="s-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="7" cy="7" r="3.5"/><circle cx="16" cy="11" r="3.5"/><circle cx="8" cy="17.5" r="3.5"/></svg>
+              <div><strong>Multi point</strong><small>Taps, long presses and swipes in order</small></div><em>›</em>
+            </div>
+            <div class="s-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="#fff" stroke="none"/></svg>
+              <div><strong>Record</strong><small>Capture your touches and replay them</small></div><em>›</em>
+            </div>
+          </div>
+          <div class="s-label">PROFILES</div>
+          <div class="glass s-card"><div class="s-empty">Profiles you save from the floating panel appear here.</div></div>
+          <div class="tap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <p class="section-label">THREE WAYS TO TAP</p>
+    <div class="modes">
+      <article class="glass mode">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg></div>
+        <h3>Single point</h3>
+        <p>Repeat one tap at the spot you choose.</p>
+      </article>
+      <article class="glass mode">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="7" cy="7" r="3.5"/><circle cx="16" cy="11" r="3.5"/><circle cx="8" cy="17.5" r="3.5"/></svg></div>
+        <h3>Multi point</h3>
+        <p>Taps, long presses and swipes in order.</p>
+      </article>
+      <article class="glass mode">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="#fff" stroke="none"/></svg></div>
+        <h3>Record</h3>
+        <p>Capture your touches and replay them.</p>
+      </article>
+    </div>
+    <div class="glass stop">
+      <span class="dot" aria-hidden="true"></span>
+      <p>Press a volume button to stop. <span>Playback stops at any time.</span></p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="glass list">
+      <a href="/dewtap/privacy/"><span>Privacy policy</span><span aria-hidden="true">›</span></a>
+      <a href="mailto:omriswebsites@gmail.com"><span>Contact <small>&nbsp;omriswebsites@gmail.com</small></span><span aria-hidden="true">›</span></a>
+      <a href="/"><span>More from FREP</span><span aria-hidden="true">›</span></a>
+    </div>
+    <div class="glass frep">
+      <img src="/assets/frep-logo.png" alt="" width="64" height="64">
+      <div><h3>A FREP app</h3><p>Small, playful apps and games for your phone.</p></div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p class="px">A FREP app</p>
-  <p><a href="/">FREP home</a></p>
+  <p>Dewtap Auto Clicker · <a href="/dewtap/privacy/">Privacy policy</a> · <a href="mailto:omriswebsites@gmail.com">omriswebsites@gmail.com</a></p>
 </footer>
 </body>
 </html>
