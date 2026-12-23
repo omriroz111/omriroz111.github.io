@@ -12,26 +12,33 @@
 </head>
 <body>
 <h1>Accessibility Statement – Tapehead VHS Camera</h1>
-<p><em>Last updated: November 24, 2026</em></p>
+<p><em>Last updated: December 23, 2026. Describes version 1.64 of the app.</em></p>
 
-<p>We want everyone to be able to use Tapehead VHS Camera. The app is made by one independent developer, and accessibility work is ongoing. We aim at the Israeli standard IS 5568 (based on WCAG 2.0 level AA) as far as it applies to a camera app.</p>
+<p>We want everyone to be able to use Tapehead VHS Camera. The app is made by one independent developer, and accessibility work is ongoing. We aim at the Israeli standard IS 5568 (based on WCAG 2.0 level AA) as far as it applies to a camera app. The app does not meet it fully; what is missing is listed below.</p>
 
 <h2>What has been done</h2>
 <ul>
-  <li>Every control on the camcorder body (record, photo, zoom, effect knob, look wheel, gallery, light, camera switch, settings and the tapes counter) has a spoken name for TalkBack.</li>
-  <li>The zoom rocker, effect knob and look wheel, which are normally dragged, can also be used through TalkBack actions (for example "Zoom in", "Next look").</li>
-  <li>The recording button tells TalkBack whether the app is recording.</li>
-  <li>Settings, the first-run tour, the privacy policy and these documents use standard Android text that follows your phone's font size.</li>
-  <li>Main buttons are at least 48 dp, and the important states (recording, light on) are shown by text and shape as well as colour.</li>
-  <li>A "Reduce flashing" setting turns off the opening static, and the effect strength can be lowered, for people sensitive to flicker.</li>
+  <li>Every control on the camcorder body (record, photo, zoom, effect knob, look wheel, gallery, light, camera switch, settings and the tapes counter) has a spoken name for screen readers such as TalkBack.</li>
+  <li>The zoom rocker, effect knob and look wheel, which are normally dragged, also have screen reader actions (for example "Zoom in", "Next look") and can be adjusted like a slider.</li>
+  <li>The app can be used with a keyboard: Tab moves between controls and Enter or Space presses them. On the zoom rocker and the effect knob use the left and right arrows, and on the look wheel the up and down arrows. A white frame shows where you are.</li>
+  <li>While a full-screen message is open (the first screen, the tour, the gift, or converting a file), the controls behind it cannot be reached by mistake.</li>
+  <li>The recording button and the light button say whether they are on.</li>
+  <li>Settings, the tour and these documents use standard Android text that follows your phone's font size, with headings and links that a screen reader can find.</li>
+  <li>The main buttons and the settings are at least 48 dp high, and the important states (recording, light on) are shown by text or shape as well as colour.</li>
+  <li>The menus, messages, tour and spoken names are available in English and 14 more languages: Arabic, Chinese (Simplified), French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese, Russian, Spanish and Turkish.</li>
+  <li>"Reduce flashing" turns off the opening static and the flicker of the OLD FILM look. It is offered on the first screen, before any picture is shown, and in SETUP, and it is on by default when animations are turned off on the phone.</li>
 </ul>
 
 <h2>Known limitations</h2>
 <ul>
-  <li>The VHS picture itself is a visual effect and has no text alternative.</li>
-  <li>Some labels on the camcorder body are drawn in a pixel font and do not grow with the phone's font size; their meaning is also available through TalkBack.</li>
-  <li>The app is in English only.</li>
-  <li>Rewarded ads are made by Google AdMob and third parties; we cannot control how accessible each ad is.</li>
+  <li>The app was checked with a keyboard and with Android's accessibility information. It has not been tested by people who use a screen reader every day.</li>
+  <li>The live picture is not described: a screen reader does not say what the camera sees or how the picture is framed.</li>
+  <li>The date, time and tape marks drawn on the picture are not read out.</li>
+  <li>The labels drawn on the camcorder body (such as REC, LOOK, TRACK and the look names) are in English only and do not grow with the phone's font size. The names of the effects around the knob are small to tap; turning the knob, the keyboard and the screen reader actions do the same.</li>
+  <li>"Reduce flashing" does not remove all movement: noise, and the glitches of the TRACK, PAUSE and REW effects, stay part of the tape look. Lower the effect strength in SETUP, or do not use these effects.</li>
+  <li>Short messages at the bottom of the screen disappear after a few seconds.</li>
+  <li>The Privacy Policy and the Terms of Use are in English only.</li>
+  <li>Ads and the ad consent form are made by Google and third parties; we cannot control how accessible they are. Choosing a file uses Android's own screens.</li>
 </ul>
 
 <h2>Contact and accessibility coordinator</h2>
@@ -39,21 +46,30 @@
 
 <div class="he" lang="he">
 <h2>הצהרת נגישות – Tapehead VHS Camera</h2>
-<p>אנחנו רוצים שכל אחד יוכל להשתמש באפליקציה. האפליקציה פותחה על ידי מפתח עצמאי יחיד, ועבודת הנגישות נמשכת. אנו שואפים לעמוד בתקן הישראלי ת"י 5568 (המבוסס על WCAG 2.0 ברמה AA) ככל שהוא חל על אפליקציית מצלמה.</p>
+<p><em>עודכן לאחרונה: 23 בדצמבר 2026. ההצהרה מתארת את גרסה 1.64 של האפליקציה.</em></p>
+<p>אנחנו רוצים שכל אחד ואחת יוכלו להשתמש באפליקציה. האפליקציה פותחה על ידי מפתח עצמאי יחיד, ועבודת הנגישות נמשכת. אנחנו שואפים לעמוד בתקן הישראלי ת"י 5568 (המבוסס על WCAG 2.0 ברמה AA) ככל שהוא חל על אפליקציית מצלמה. האפליקציה עדיין לא עומדת בו במלואו, ומה שחסר מפורט בהמשך.</p>
 <h3>מה בוצע</h3>
 <ul>
-  <li>לכל פקד בגוף המצלמה (הקלטה, צילום, זום, כפתור האפקטים, גלגל המראה, גלריה, פנס, החלפת מצלמה, הגדרות ומונה הקלטות) יש שם מוקרא ב-TalkBack.</li>
-  <li>את הזום, כפתור האפקטים וגלגל המראה, שבדרך כלל גוררים, אפשר להפעיל גם דרך פעולות TalkBack.</li>
-  <li>כפתור ההקלטה מודיע ל-TalkBack אם האפליקציה מקליטה.</li>
-  <li>ההגדרות, הסיור ההתחלתי, מדיניות הפרטיות ומסמכים אלה משתמשים בטקסט רגיל של אנדרואיד שמתאים לגודל הגופן בטלפון.</li>
-  <li>הגדרת "Reduce flashing" מבטלת את ההבהוב בפתיחה, ואפשר להחליש את עוצמת האפקט, עבור מי שרגיש להבהובים.</li>
+  <li>לכל פקד בגוף המצלמה (הקלטה, צילום, זום, כפתור האפקטים, גלגל המראה, גלריה, פנס, החלפת מצלמה, הגדרות ומונה הקלטות) יש שם שקורא מסך כמו TalkBack יכול להקריא.</li>
+  <li>לזום, לכפתור האפקטים ולגלגל המראה, שבדרך כלל גוררים, יש גם פעולות לקורא מסך (למשל "זום פנימה" או "המראה הבא"), ואפשר לכוון אותם כמו מחוון.</li>
+  <li>אפשר להשתמש באפליקציה עם מקלדת: Tab עובר בין הפקדים, ו-Enter או רווח לוחצים עליהם. במתג הזום ובכפתור האפקטים משתמשים בחצים ימינה ושמאלה, ובגלגל המראה בחצים למעלה ולמטה. מסגרת לבנה מראה איפה נמצאים.</li>
+  <li>כשפתוחה הודעה על כל המסך (המסך הראשון, הסיור, המתנה או המרת קובץ), אי אפשר להגיע בטעות לפקדים שמאחוריה.</li>
+  <li>כפתור ההקלטה וכפתור הפנס אומרים אם הם פועלים.</li>
+  <li>ההגדרות, הסיור והמסמכים האלה כתובים בטקסט רגיל של אנדרואיד שמתאים לגודל הגופן בטלפון, עם כותרות וקישורים שקורא מסך יכול למצוא.</li>
+  <li>הכפתורים הראשיים וההגדרות הם בגובה 48dp לפחות, והמצבים החשובים (הקלטה, פנס דולק) מוצגים בטקסט או בצורה ולא רק בצבע.</li>
+  <li>התפריטים, ההודעות, הסיור והשמות המוקראים זמינים באנגלית ובעוד 14 שפות, כולל עברית.</li>
+  <li>האפשרות "פחות הבהובים" מבטלת את הרעש בפתיחה ואת הריצוד של המראה OLD FILM. היא מוצעת במסך הראשון, לפני שמוצגת תמונה, וגם בהגדרות, והיא פועלת כברירת מחדל כשהאנימציות בטלפון כבויות.</li>
 </ul>
 <h3>מגבלות ידועות</h3>
 <ul>
-  <li>תמונת ה-VHS עצמה היא אפקט חזותי ואין לה חלופה טקסטואלית.</li>
-  <li>חלק מהתוויות על גוף המצלמה מצוירות בגופן פיקסלים ואינן גדלות עם גודל הגופן; המשמעות שלהן זמינה גם ב-TalkBack.</li>
-  <li>האפליקציה באנגלית בלבד.</li>
-  <li>הפרסומות מסופקות על ידי Google AdMob וצדדים שלישיים, ואין לנו שליטה על נגישות כל פרסומת.</li>
+  <li>האפליקציה נבדקה עם מקלדת ובעזרת מידע הנגישות של אנדרואיד. היא לא נבדקה על ידי אנשים שמשתמשים בקורא מסך ביום-יום.</li>
+  <li>התמונה החיה לא מתוארת: קורא מסך לא אומר מה המצלמה רואה או איך התמונה ממוסגרת.</li>
+  <li>התאריך, השעה וסימני הקלטת שמצוירים על התמונה לא מוקראים.</li>
+  <li>התוויות שמצוירות על גוף המצלמה (כמו REC, LOOK, TRACK ושמות המראות) הן באנגלית בלבד ולא גדלות עם גודל הגופן. שמות האפקטים סביב הכפתור קטנים להקשה; סיבוב הכפתור, המקלדת ופעולות קורא המסך עושים את אותו הדבר.</li>
+  <li>"פחות הבהובים" לא מבטל כל תנועה: רעש התמונה והתקלות של האפקטים TRACK, PAUSE ו-REW נשארים חלק ממראה הקלטת. אפשר להחליש את עוצמת האפקט בהגדרות, או לא להשתמש באפקטים האלה.</li>
+  <li>הודעות קצרות בתחתית המסך נעלמות אחרי כמה שניות.</li>
+  <li>מדיניות הפרטיות ותנאי השימוש הם באנגלית בלבד.</li>
+  <li>הפרסומות וטופס ההסכמה לפרסומות נעשים על ידי Google וצדדים שלישיים, ואין לנו שליטה על הנגישות שלהם. בחירת קובץ נעשית במסכים של אנדרואיד עצמו.</li>
 </ul>
 <h3>פנייה ורכז נגישות</h3>
 <p>אם משהו באפליקציה קשה לשימוש, או שנדרשת התאמה, אפשר לפנות למפתח, שהוא גם האחראי על הנגישות: עמרי, <a href="mailto:omriswebsites@gmail.com">omriswebsites@gmail.com</a>. נא לתאר את הבעיה ואת דגם הטלפון. נענה לכל פנייה ונפעל לתקן בעיות מדווחות תוך 60 יום.</p>

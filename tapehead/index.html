@@ -7,7 +7,7 @@
 <meta name="description" content="Tapehead turns your phone camera into a 1980s camcorder: live VHS picture, real tape sound, VCR date stamp and old-school zoom.">
 <meta name="theme-color" content="#0b0718">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link href="fonts/fonts.css" rel="stylesheet">
+<link href="/fonts/fonts.css" rel="stylesheet">
 <style>
   :root {
     --bg: #0b0718;
@@ -158,7 +158,7 @@
   input[type=range] { flex: 1; accent-color: var(--pink); }
   .upload { font: 400 19px/1 "VT323", monospace; letter-spacing: 0.08em; color: var(--yellow); background: none; border: 1px dashed rgba(255,210,63,0.5); border-radius: 9px; padding: 8px 12px; cursor: pointer; }
   .upload:hover { background: rgba(255,210,63,0.08); }
-  .hint { font-size: 13px; color: #7d7494; margin: 2px 0 0; }
+  .hint { font-size: 13px; color: #8f86a6; margin: 2px 0 0; }
 
   /* ---------- tape stripe divider ---------- */
   .stripe { height: 34px; background: var(--stripes); transform: skewY(-2deg); margin: -10px 0 0; box-shadow: 0 0 60px rgba(255,46,136,0.35); }
@@ -202,7 +202,7 @@
   }
   .deck-top { display: flex; justify-content: space-between; font: 400 30px/1 "VT323", monospace; letter-spacing: 0.1em; color: #e4e4e0; margin-bottom: 22px; }
   .deck-top span:last-child { color: var(--yellow); text-shadow: 0 0 14px rgba(255,210,63,0.6); }
-  .deck-note { margin-top: 22px; font: 400 18px/1.2 "VT323", monospace; letter-spacing: 0.08em; color: #7d7494; }
+  .deck-note { margin-top: 22px; font: 400 18px/1.2 "VT323", monospace; letter-spacing: 0.08em; color: #8f86a6; }
   .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 14px; }
   .cassette {
     position: relative; aspect-ratio: 1.6; border-radius: 8px;
@@ -390,7 +390,7 @@
   <div class="wrap">
     <div class="kicker">// LOOKS</div>
     <h2>Pick your tape</h2>
-    <p class="sub">Five looks, from a crisp new cassette to one that's been in a hot car since 1991. NATURAL keeps your real colours. Tap one to load it in the demo.</p>
+    <p class="sub" id="looksText">Thirteen looks, from a crisp new cassette to one that's been in a hot car since 1991, plus a Christmas one with falling snow until December 24. NATURAL keeps your real colours. Tap one to load it in the demo.</p>
     <div class="looks" id="looksGrid"></div>
   </div>
 </section>
@@ -423,7 +423,7 @@
       <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
       <div>
         <h3>Your tapes stay on your phone</h3>
-        <p>No account, no cloud. Everything you record is saved straight to your own gallery and never uploaded. The internet is only used for the optional ads that earn extra tapes.</p>
+        <p>No account, no cloud. Everything you record is saved straight to your own gallery, and the app never uploads it. The internet is used only when you ask for an optional Google ad that earns extra tapes.</p>
       </div>
       <a class="btn ghost" href="/privacy/">Privacy policy</a>
     </div>
@@ -604,7 +604,11 @@
       get("/assets/vhs.vert").then((r) => r.text()), get("/assets/vhs.frag").then((r) => r.text()),
       get("/assets/vhsfont.txt").then((r) => r.text()), get("/assets/presets.json").then((r) => r.json()),
     ]);
-    presets = ps;
+    // seasonal looks (the Christmas one) show only while the app has them: December 2026, before the 25th
+    const now = new Date(), xmas = now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() < 25;
+    presets = ps.filter((p) => p.season !== "xmas" || xmas);
+    const looksText = $("looksText");
+    if (!xmas) looksText.textContent = looksText.textContent.replace(/, plus a Christmas one.*?December 24/, "");
     const font = parseFont(fontSrc);
     const prog = gl.createProgram();
     gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
@@ -659,6 +663,10 @@
       gl.uniform1f(u("uStrength"), parseFloat($("strength").value));
       gl.uniform3fv(u("uTint"), p.tint);
       gl.uniform1f(u("uGrade"), p.grade ?? 1);
+      gl.uniform1f(u("uKnee"), p.knee ?? 0);
+      gl.uniform1f(u("uSnow"), p.snow ?? 0);
+      gl.uniform1f(u("uFilm"), p.film ?? 0); gl.uniform1f(u("uFlicker"), 1);
+      gl.uniform3fv(u("uShadow"), p.shadow ?? [0, 0, 0]);
       for (const k of ["sat", "lift", "contrast", "bright", "sharp", "lumaBlur", "chromaBlur", "chromaShift", "noise", "jitter", "wear"]) gl.uniform1f(u("u" + k[0].toUpperCase() + k.slice(1)), p[k]);
       gl.uniform1f(u("uTrack"), fx.track); gl.uniform1f(u("uRew"), fx.rew); gl.uniform1f(u("uPause"), fx.pause);
       gl.uniform1f(u("uStatic"), 0); gl.uniform1f(u("uBlue"), 0); gl.uniform1f(u("uRoll"), 0); gl.uniform1f(u("uOsdOn"), 1);

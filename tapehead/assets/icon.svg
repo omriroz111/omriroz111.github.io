@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- same artwork as the app's adaptive icon (res/drawable/ic_bg.xml + ic_fg.xml) -->
+  <rect width="108" height="108" rx="24" fill="#17171D"/>
+  <rect y="70" width="108" height="5" fill="#E8344E"/>
+  <rect y="75" width="108" height="5" fill="#FF8A3D"/>
+  <rect y="80" width="108" height="5" fill="#FFD84F"/>
+  <rect y="85" width="108" height="5" fill="#4FD18B"/>
+  <rect y="90" width="108" height="5" fill="#4F8DE8"/>
+  <rect x="25" y="36" width="58" height="36" rx="3" fill="#2A2A33" stroke="#EEEEEE" stroke-width="2.5"/>
+  <rect x="36" y="46" width="36" height="14" fill="#0E0E12"/>
+  <circle cx="45" cy="53" r="5" fill="#EEEEEE"/>
+  <circle cx="63" cy="53" r="5" fill="#EEEEEE"/>
+  <circle cx="30" cy="40" r="2" fill="#FF3030"/>
+</svg>
